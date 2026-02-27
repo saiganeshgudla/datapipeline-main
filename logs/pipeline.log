@@ -1,0 +1,203 @@
+2026-02-17 15:49:10 │ INFO     │ root                           │ setup_logging        │ Logging initialized — console + file (C:\Users\adity\OneDrive\Desktop\Github\datapipeline\logs\pipeline.log)
+2026-02-17 15:49:10 │ INFO     │ __main__                       │ main                 │ ============================================================
+2026-02-17 15:49:10 │ INFO     │ __main__                       │ main                 │ Stock Data Pipeline — Started at 2026-02-17T15:49:10.334805
+2026-02-17 15:49:10 │ INFO     │ __main__                       │ main                 │ Symbols: AAPL, TSLA
+2026-02-17 15:49:10 │ INFO     │ __main__                       │ main                 │ ============================================================
+2026-02-17 15:49:10 │ INFO     │ __main__                       │ main                 │ ─── STEP 1: INGESTION ───
+2026-02-17 15:49:10 │ INFO     │ app.ingestion.ingest           │ run_ingestion        │ Starting ingestion for 2 symbol(s)
+2026-02-17 15:49:10 │ INFO     │ app.ingestion.massive_client   │ fetch_intraday       │ Fetching data for AAPL
+2026-02-17 15:49:11 │ ERROR    │ app.ingestion.massive_client   │ _make_request        │ API Error 404: 404 page not found
+2026-02-17 15:49:11 │ WARNING  │ app.ingestion.massive_client   │ _request_with_retry  │ Request failed (attempt 1): 404 Client Error: Not Found for url: https://api.polygon.io/eod?symbol=AAPL&interval=5min&api_token=p8ebjwXg7bCxxeqIqh5GThqMzuEzi08w. Retrying...
+2026-02-17 15:49:14 │ ERROR    │ app.ingestion.massive_client   │ _make_request        │ API Error 404: 404 page not found
+2026-02-17 15:49:14 │ WARNING  │ app.ingestion.massive_client   │ _request_with_retry  │ Request failed (attempt 2): 404 Client Error: Not Found for url: https://api.polygon.io/eod?symbol=AAPL&interval=5min&api_token=p8ebjwXg7bCxxeqIqh5GThqMzuEzi08w. Retrying...
+2026-02-17 15:49:19 │ ERROR    │ app.ingestion.massive_client   │ _make_request        │ API Error 404: 404 page not found
+2026-02-17 15:49:19 │ ERROR    │ app.ingestion.ingest           │ run_ingestion        │ ✗ AAPL: Failed — 404 Client Error: Not Found for url: https://api.polygon.io/eod?symbol=AAPL&interval=5min&api_token=p8ebjwXg7bCxxeqIqh5GThqMzuEzi08w
+Traceback (most recent call last):
+  File "C:\Users\adity\OneDrive\Desktop\Github\datapipeline\app\ingestion\ingest.py", line 90, in run_ingestion
+    raw_response = client.fetch_intraday(symbol, interval=INTRADAY_INTERVAL)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adity\OneDrive\Desktop\Github\datapipeline\app\ingestion\massive_client.py", line 132, in fetch_intraday
+    return self._request_with_retry(endpoint, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adity\OneDrive\Desktop\Github\datapipeline\app\ingestion\massive_client.py", line 113, in _request_with_retry
+    raise last_exception  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adity\OneDrive\Desktop\Github\datapipeline\app\ingestion\massive_client.py", line 103, in _request_with_retry
+    return self._make_request(endpoint, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adity\OneDrive\Desktop\Github\datapipeline\app\ingestion\massive_client.py", line 93, in _make_request
+    response.raise_for_status()
+  File "C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\requests\models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://api.polygon.io/eod?symbol=AAPL&interval=5min&api_token=p8ebjwXg7bCxxeqIqh5GThqMzuEzi08w
+2026-02-17 15:49:19 │ INFO     │ app.ingestion.massive_client   │ fetch_intraday       │ Fetching data for TSLA
+2026-02-17 15:49:20 │ ERROR    │ app.ingestion.massive_client   │ _make_request        │ API Error 404: 404 page not found
+2026-02-17 15:49:20 │ WARNING  │ app.ingestion.massive_client   │ _request_with_retry  │ Request failed (attempt 1): 404 Client Error: Not Found for url: https://api.polygon.io/eod?symbol=TSLA&interval=5min&api_token=p8ebjwXg7bCxxeqIqh5GThqMzuEzi08w. Retrying...
+2026-02-17 15:49:24 │ ERROR    │ app.ingestion.massive_client   │ _make_request        │ API Error 404: 404 page not found
+2026-02-17 15:49:24 │ WARNING  │ app.ingestion.massive_client   │ _request_with_retry  │ Request failed (attempt 2): 404 Client Error: Not Found for url: https://api.polygon.io/eod?symbol=TSLA&interval=5min&api_token=p8ebjwXg7bCxxeqIqh5GThqMzuEzi08w. Retrying...
+2026-02-17 15:49:28 │ ERROR    │ app.ingestion.massive_client   │ _make_request        │ API Error 404: 404 page not found
+2026-02-17 15:49:28 │ ERROR    │ app.ingestion.ingest           │ run_ingestion        │ ✗ TSLA: Failed — 404 Client Error: Not Found for url: https://api.polygon.io/eod?symbol=TSLA&interval=5min&api_token=p8ebjwXg7bCxxeqIqh5GThqMzuEzi08w
+Traceback (most recent call last):
+  File "C:\Users\adity\OneDrive\Desktop\Github\datapipeline\app\ingestion\ingest.py", line 90, in run_ingestion
+    raw_response = client.fetch_intraday(symbol, interval=INTRADAY_INTERVAL)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adity\OneDrive\Desktop\Github\datapipeline\app\ingestion\massive_client.py", line 132, in fetch_intraday
+    return self._request_with_retry(endpoint, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adity\OneDrive\Desktop\Github\datapipeline\app\ingestion\massive_client.py", line 113, in _request_with_retry
+    raise last_exception  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adity\OneDrive\Desktop\Github\datapipeline\app\ingestion\massive_client.py", line 103, in _request_with_retry
+    return self._make_request(endpoint, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adity\OneDrive\Desktop\Github\datapipeline\app\ingestion\massive_client.py", line 93, in _make_request
+    response.raise_for_status()
+  File "C:\Users\adity\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\requests\models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://api.polygon.io/eod?symbol=TSLA&interval=5min&api_token=p8ebjwXg7bCxxeqIqh5GThqMzuEzi08w
+2026-02-17 15:49:28 │ INFO     │ __main__                       │ main                 │ ─── STEP 2: PROCESSING ───
+2026-02-17 15:49:28 │ INFO     │ app.processing.process         │ run_processing       │ Starting processing for 2 symbol(s): AAPL, TSLA
+2026-02-17 15:49:28 │ INFO     │ app.processing.process         │ process_symbol       │ Processing AAPL for 2026-02-17
+2026-02-17 15:49:28 │ WARNING  │ app.processing.process         │ process_symbol       │ No raw data found for AAPL on 2026-02-17
+2026-02-17 15:49:28 │ INFO     │ app.processing.process         │ process_symbol       │ Processing TSLA for 2026-02-17
+2026-02-17 15:49:28 │ WARNING  │ app.processing.process         │ process_symbol       │ No raw data found for TSLA on 2026-02-17
+2026-02-17 15:49:28 │ INFO     │ app.processing.process         │ run_processing       │ Processing complete: 2 processed, 0 failed, 0 total records
+2026-02-17 15:49:28 │ INFO     │ __main__                       │ main                 │ ============================================================
+2026-02-17 15:49:28 │ INFO     │ __main__                       │ main                 │ Pipeline completed in 18.63s
+2026-02-17 15:49:28 │ INFO     │ __main__                       │ main                 │ Ingestion: {'symbols_processed': 0, 'symbols_failed': 2, 'total_new_records': 0, 'details': {'AAPL': '404 Client Error: Not Found for url: https://api.polygon.io/eod?symbol=AAPL&interval=5min&api_token=p8ebjwXg7bCxxeqIqh5GThqMzuEzi08w', 'TSLA': '404 Client Error: Not Found for url: https://api.polygon.io/eod?symbol=TSLA&interval=5min&api_token=p8ebjwXg7bCxxeqIqh5GThqMzuEzi08w'}}
+2026-02-17 15:49:28 │ INFO     │ __main__                       │ main                 │ Processing: {'symbols_processed': 2, 'symbols_failed': 0, 'total_records': 0, 'details': {'AAPL': 0, 'TSLA': 0}}
+2026-02-17 15:49:28 │ INFO     │ __main__                       │ main                 │ ============================================================
+2026-02-17 15:51:57 │ INFO     │ root                           │ setup_logging        │ Logging initialized — console + file (C:\Users\adity\OneDrive\Desktop\Github\datapipeline\logs\pipeline.log)
+2026-02-17 15:51:57 │ INFO     │ __main__                       │ main                 │ ============================================================
+2026-02-17 15:51:57 │ INFO     │ __main__                       │ main                 │ Stock Data Pipeline — Started at 2026-02-17T15:51:57.092888
+2026-02-17 15:51:57 │ INFO     │ __main__                       │ main                 │ Symbols: AAPL, TSLA
+2026-02-17 15:51:57 │ INFO     │ __main__                       │ main                 │ ============================================================
+2026-02-17 15:51:57 │ INFO     │ __main__                       │ main                 │ ─── STEP 1: INGESTION ───
+2026-02-17 15:51:57 │ INFO     │ app.ingestion.ingest           │ run_ingestion        │ Starting ingestion for 2 symbol(s): AAPL, TSLA
+2026-02-17 15:51:57 │ INFO     │ app.ingestion.massive_client   │ fetch_intraday       │ Fetching Polygon data for AAPL (2026-02-12 to 2026-02-17)
+2026-02-17 15:52:00 │ INFO     │ app.config.storage             │ write_daily          │ Wrote 376 records to C:\Users\adity\OneDrive\Desktop\Github\datapipeline\data\raw\AAPL\2026-02-17.json
+2026-02-17 15:52:00 │ INFO     │ app.config.storage             │ append_records       │ Appended 376 new records for AAPL on 2026-02-17
+2026-02-17 15:52:00 │ INFO     │ app.ingestion.ingest           │ run_ingestion        │ ✓ AAPL: 376 new records stored
+2026-02-17 15:52:00 │ INFO     │ app.ingestion.massive_client   │ fetch_intraday       │ Fetching Polygon data for TSLA (2026-02-12 to 2026-02-17)
+2026-02-17 15:52:02 │ INFO     │ app.config.storage             │ write_daily          │ Wrote 384 records to C:\Users\adity\OneDrive\Desktop\Github\datapipeline\data\raw\TSLA\2026-02-17.json
+2026-02-17 15:52:02 │ INFO     │ app.config.storage             │ append_records       │ Appended 384 new records for TSLA on 2026-02-17
+2026-02-17 15:52:02 │ INFO     │ app.ingestion.ingest           │ run_ingestion        │ ✓ TSLA: 384 new records stored
+2026-02-17 15:52:02 │ INFO     │ __main__                       │ main                 │ ─── STEP 2: PROCESSING ───
+2026-02-17 15:52:02 │ INFO     │ app.processing.process         │ run_processing       │ Starting processing for 2 symbol(s): AAPL, TSLA
+2026-02-17 15:52:02 │ INFO     │ app.processing.process         │ process_symbol       │ Processing AAPL for 2026-02-17
+2026-02-17 15:52:02 │ INFO     │ app.processing.process         │ process_symbol       │ Loaded 376 raw records for AAPL
+2026-02-17 15:52:02 │ INFO     │ app.processing.analytics       │ run_analytics        │ Running analytics on 376 records
+2026-02-17 15:52:02 │ INFO     │ app.processing.analytics       │ run_analytics        │ Analytics calculations complete
+2026-02-17 15:52:02 │ INFO     │ app.config.storage             │ write_daily          │ Wrote 376 records to C:\Users\adity\OneDrive\Desktop\Github\datapipeline\data\processed\AAPL\2026-02-17.json
+2026-02-17 15:52:02 │ INFO     │ app.processing.process         │ process_symbol       │ ✓ Stored 376 processed records for AAPL
+2026-02-17 15:52:02 │ INFO     │ app.processing.process         │ process_symbol       │ Processing TSLA for 2026-02-17
+2026-02-17 15:52:02 │ INFO     │ app.processing.process         │ process_symbol       │ Loaded 384 raw records for TSLA
+2026-02-17 15:52:02 │ INFO     │ app.processing.analytics       │ run_analytics        │ Running analytics on 384 records
+2026-02-17 15:52:02 │ INFO     │ app.processing.analytics       │ run_analytics        │ Analytics calculations complete
+2026-02-17 15:52:02 │ INFO     │ app.config.storage             │ write_daily          │ Wrote 384 records to C:\Users\adity\OneDrive\Desktop\Github\datapipeline\data\processed\TSLA\2026-02-17.json
+2026-02-17 15:52:02 │ INFO     │ app.processing.process         │ process_symbol       │ ✓ Stored 384 processed records for TSLA
+2026-02-17 15:52:02 │ INFO     │ app.processing.process         │ run_processing       │ Processing complete: 2 processed, 0 failed, 760 total records
+2026-02-17 15:52:02 │ INFO     │ __main__                       │ main                 │ ============================================================
+2026-02-17 15:52:02 │ INFO     │ __main__                       │ main                 │ Pipeline completed in 4.96s
+2026-02-17 15:52:02 │ INFO     │ __main__                       │ main                 │ Ingestion: {'symbols_processed': 2, 'symbols_failed': 0, 'total_new_records': 760, 'details': {'AAPL': 376, 'TSLA': 384}}
+2026-02-17 15:52:02 │ INFO     │ __main__                       │ main                 │ Processing: {'symbols_processed': 2, 'symbols_failed': 0, 'total_records': 760, 'details': {'AAPL': 376, 'TSLA': 384}}
+2026-02-17 15:52:02 │ INFO     │ __main__                       │ main                 │ ============================================================
+2026-02-17 15:52:59 | INFO     | root                           | setup_logging        | Logging initialized — console + file (C:\Users\adity\OneDrive\Desktop\Github\datapipeline\logs\pipeline.log)
+2026-02-17 15:52:59 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:52:59 | INFO     | __main__                       | main                 | Stock Data Pipeline — Started at 2026-02-17T15:52:59.937727
+2026-02-17 15:52:59 | INFO     | __main__                       | main                 | Symbols: AAPL, TSLA
+2026-02-17 15:52:59 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:52:59 | INFO     | __main__                       | main                 | ─── STEP 1: INGESTION ───
+2026-02-17 15:52:59 | INFO     | app.ingestion.ingest           | run_ingestion        | Starting ingestion for 2 symbol(s): AAPL, TSLA
+2026-02-17 15:52:59 | INFO     | app.ingestion.massive_client   | fetch_intraday       | Fetching Polygon data for AAPL (2026-02-12 to 2026-02-17)
+2026-02-17 15:53:01 | INFO     | app.config.storage             | append_records       | No new records for AAPL on 2026-02-17 (all duplicates)
+2026-02-17 15:53:01 | INFO     | app.ingestion.ingest           | run_ingestion        | ✓ AAPL: 0 new records stored
+2026-02-17 15:53:01 | INFO     | app.ingestion.massive_client   | fetch_intraday       | Fetching Polygon data for TSLA (2026-02-12 to 2026-02-17)
+2026-02-17 15:53:04 | INFO     | app.config.storage             | append_records       | No new records for TSLA on 2026-02-17 (all duplicates)
+2026-02-17 15:53:04 | INFO     | app.ingestion.ingest           | run_ingestion        | ✓ TSLA: 0 new records stored
+2026-02-17 15:53:04 | INFO     | __main__                       | main                 | ─── STEP 2: PROCESSING ───
+2026-02-17 15:53:04 | INFO     | app.processing.process         | run_processing       | Starting processing for 2 symbol(s): AAPL, TSLA
+2026-02-17 15:53:04 | INFO     | app.processing.process         | process_symbol       | Processing AAPL for 2026-02-17
+2026-02-17 15:53:04 | INFO     | app.processing.process         | process_symbol       | Loaded 376 raw records for AAPL
+2026-02-17 15:53:04 | INFO     | app.processing.analytics       | run_analytics        | Running analytics on 376 records
+2026-02-17 15:53:04 | INFO     | app.processing.analytics       | run_analytics        | Analytics calculations complete
+2026-02-17 15:53:04 | INFO     | app.config.storage             | write_daily          | Wrote 376 records to C:\Users\adity\OneDrive\Desktop\Github\datapipeline\data\processed\AAPL\2026-02-17.json
+2026-02-17 15:53:04 | INFO     | app.processing.process         | process_symbol       | ✓ Stored 376 processed records for AAPL
+2026-02-17 15:53:04 | INFO     | app.processing.process         | process_symbol       | Processing TSLA for 2026-02-17
+2026-02-17 15:53:04 | INFO     | app.processing.process         | process_symbol       | Loaded 384 raw records for TSLA
+2026-02-17 15:53:04 | INFO     | app.processing.analytics       | run_analytics        | Running analytics on 384 records
+2026-02-17 15:53:04 | INFO     | app.processing.analytics       | run_analytics        | Analytics calculations complete
+2026-02-17 15:53:04 | INFO     | app.config.storage             | write_daily          | Wrote 384 records to C:\Users\adity\OneDrive\Desktop\Github\datapipeline\data\processed\TSLA\2026-02-17.json
+2026-02-17 15:53:04 | INFO     | app.processing.process         | process_symbol       | ✓ Stored 384 processed records for TSLA
+2026-02-17 15:53:04 | INFO     | app.processing.process         | run_processing       | Processing complete: 2 processed, 0 failed, 760 total records
+2026-02-17 15:53:04 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:53:04 | INFO     | __main__                       | main                 | Pipeline completed in 4.24s
+2026-02-17 15:53:04 | INFO     | __main__                       | main                 | Ingestion: {'symbols_processed': 2, 'symbols_failed': 0, 'total_new_records': 0, 'details': {'AAPL': 0, 'TSLA': 0}}
+2026-02-17 15:53:04 | INFO     | __main__                       | main                 | Processing: {'symbols_processed': 2, 'symbols_failed': 0, 'total_records': 760, 'details': {'AAPL': 376, 'TSLA': 384}}
+2026-02-17 15:53:04 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:54:57 | INFO     | root                           | setup_logging        | Logging initialized — console + file (C:\Users\adity\OneDrive\Desktop\Github\datapipeline\logs\pipeline.log)
+2026-02-17 15:54:57 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:54:57 | INFO     | __main__                       | main                 | Stock Data Pipeline — Started at 2026-02-17T15:54:57.364684
+2026-02-17 15:54:57 | INFO     | __main__                       | main                 | Symbols: AAPL, TSLA
+2026-02-17 15:54:57 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:54:57 | INFO     | __main__                       | main                 | --- STEP 1: INGESTION ---
+2026-02-17 15:54:57 | INFO     | app.ingestion.ingest           | run_ingestion        | Starting ingestion for 2 symbol(s): AAPL, TSLA
+2026-02-17 15:54:57 | INFO     | app.ingestion.massive_client   | fetch_intraday       | Fetching Polygon data for AAPL (2026-02-12 to 2026-02-17)
+2026-02-17 15:54:58 | INFO     | app.config.storage             | append_records       | No new records for AAPL on 2026-02-17 (all duplicates)
+2026-02-17 15:54:58 | INFO     | app.ingestion.ingest           | run_ingestion        | + AAPL: 0 new records stored
+2026-02-17 15:54:58 | INFO     | app.ingestion.massive_client   | fetch_intraday       | Fetching Polygon data for TSLA (2026-02-12 to 2026-02-17)
+2026-02-17 15:55:00 | INFO     | app.config.storage             | append_records       | No new records for TSLA on 2026-02-17 (all duplicates)
+2026-02-17 15:55:00 | INFO     | app.ingestion.ingest           | run_ingestion        | + TSLA: 0 new records stored
+2026-02-17 15:55:00 | INFO     | __main__                       | main                 | --- STEP 2: PROCESSING ---
+2026-02-17 15:55:00 | INFO     | app.processing.process         | run_processing       | Starting processing for 2 symbol(s): AAPL, TSLA
+2026-02-17 15:55:00 | INFO     | app.processing.process         | process_symbol       | Processing AAPL for 2026-02-17
+2026-02-17 15:55:00 | INFO     | app.processing.process         | process_symbol       | Loaded 376 raw records for AAPL
+2026-02-17 15:55:00 | INFO     | app.processing.analytics       | run_analytics        | Running analytics on 376 records
+2026-02-17 15:55:00 | INFO     | app.processing.analytics       | run_analytics        | Analytics calculations complete
+2026-02-17 15:55:00 | INFO     | app.config.storage             | write_daily          | Wrote 376 records to C:\Users\adity\OneDrive\Desktop\Github\datapipeline\data\processed\AAPL\2026-02-17.json
+2026-02-17 15:55:00 | INFO     | app.processing.process         | process_symbol       | + Stored 376 processed records for AAPL
+2026-02-17 15:55:00 | INFO     | app.processing.process         | process_symbol       | Processing TSLA for 2026-02-17
+2026-02-17 15:55:00 | INFO     | app.processing.process         | process_symbol       | Loaded 384 raw records for TSLA
+2026-02-17 15:55:00 | INFO     | app.processing.analytics       | run_analytics        | Running analytics on 384 records
+2026-02-17 15:55:00 | INFO     | app.processing.analytics       | run_analytics        | Analytics calculations complete
+2026-02-17 15:55:00 | INFO     | app.config.storage             | write_daily          | Wrote 384 records to C:\Users\adity\OneDrive\Desktop\Github\datapipeline\data\processed\TSLA\2026-02-17.json
+2026-02-17 15:55:00 | INFO     | app.processing.process         | process_symbol       | + Stored 384 processed records for TSLA
+2026-02-17 15:55:00 | INFO     | app.processing.process         | run_processing       | Processing complete: 2 processed, 0 failed, 760 total records
+2026-02-17 15:55:00 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:55:00 | INFO     | __main__                       | main                 | Pipeline completed in 3.29s
+2026-02-17 15:55:00 | INFO     | __main__                       | main                 | Ingestion: {'symbols_processed': 2, 'symbols_failed': 0, 'total_new_records': 0, 'details': {'AAPL': 0, 'TSLA': 0}}
+2026-02-17 15:55:00 | INFO     | __main__                       | main                 | Processing: {'symbols_processed': 2, 'symbols_failed': 0, 'total_records': 760, 'details': {'AAPL': 376, 'TSLA': 384}}
+2026-02-17 15:55:00 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:56:29 | INFO     | root                           | setup_logging        | Logging initialized — console + file (C:\Users\adity\OneDrive\Desktop\Github\datapipeline\logs\pipeline.log)
+2026-02-17 15:56:29 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:56:29 | INFO     | __main__                       | main                 | Stock Data Pipeline — Started at 2026-02-17T15:56:29.143325
+2026-02-17 15:56:29 | INFO     | __main__                       | main                 | Symbols: AAPL, TSLA
+2026-02-17 15:56:29 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:56:29 | INFO     | __main__                       | main                 | --- STEP 1: INGESTION ---
+2026-02-17 15:56:29 | INFO     | app.ingestion.ingest           | run_ingestion        | Starting ingestion for 2 symbol(s): AAPL, TSLA
+2026-02-17 15:56:29 | INFO     | app.ingestion.massive_client   | fetch_intraday       | Fetching Polygon data for AAPL (2026-02-12 to 2026-02-17)
+2026-02-17 15:56:35 | INFO     | app.config.storage             | append_records       | No new records for AAPL on 2026-02-17 (all duplicates)
+2026-02-17 15:56:35 | INFO     | app.ingestion.ingest           | run_ingestion        | + AAPL: 0 new records stored
+2026-02-17 15:56:35 | INFO     | app.ingestion.massive_client   | fetch_intraday       | Fetching Polygon data for TSLA (2026-02-12 to 2026-02-17)
+2026-02-17 15:56:37 | INFO     | app.config.storage             | append_records       | No new records for TSLA on 2026-02-17 (all duplicates)
+2026-02-17 15:56:37 | INFO     | app.ingestion.ingest           | run_ingestion        | + TSLA: 0 new records stored
+2026-02-17 15:56:37 | INFO     | __main__                       | main                 | --- STEP 2: PROCESSING ---
+2026-02-17 15:56:37 | INFO     | app.processing.process         | run_processing       | Starting processing for 2 symbol(s): AAPL, TSLA
+2026-02-17 15:56:37 | INFO     | app.processing.process         | process_symbol       | Processing AAPL for 2026-02-17
+2026-02-17 15:56:37 | INFO     | app.processing.process         | process_symbol       | Loaded 376 raw records for AAPL
+2026-02-17 15:56:37 | INFO     | app.processing.analytics       | run_analytics        | Running analytics on 376 records
+2026-02-17 15:56:37 | INFO     | app.processing.analytics       | run_analytics        | Analytics calculations complete
+2026-02-17 15:56:37 | INFO     | app.config.storage             | write_daily          | Wrote 376 records to C:\Users\adity\OneDrive\Desktop\Github\datapipeline\data\processed\AAPL\2026-02-17.json
+2026-02-17 15:56:37 | INFO     | app.processing.process         | process_symbol       | + Stored 376 processed records for AAPL
+2026-02-17 15:56:37 | INFO     | app.processing.process         | process_symbol       | Processing TSLA for 2026-02-17
+2026-02-17 15:56:37 | INFO     | app.processing.process         | process_symbol       | Loaded 384 raw records for TSLA
+2026-02-17 15:56:37 | INFO     | app.processing.analytics       | run_analytics        | Running analytics on 384 records
+2026-02-17 15:56:37 | INFO     | app.processing.analytics       | run_analytics        | Analytics calculations complete
+2026-02-17 15:56:37 | INFO     | app.config.storage             | write_daily          | Wrote 384 records to C:\Users\adity\OneDrive\Desktop\Github\datapipeline\data\processed\TSLA\2026-02-17.json
+2026-02-17 15:56:37 | INFO     | app.processing.process         | process_symbol       | + Stored 384 processed records for TSLA
+2026-02-17 15:56:37 | INFO     | app.processing.process         | run_processing       | Processing complete: 2 processed, 0 failed, 760 total records
+2026-02-17 15:56:37 | INFO     | __main__                       | main                 | ============================================================
+2026-02-17 15:56:37 | INFO     | __main__                       | main                 | Pipeline completed in 8.72s
+2026-02-17 15:56:37 | INFO     | __main__                       | main                 | Ingestion: {'symbols_processed': 2, 'symbols_failed': 0, 'total_new_records': 0, 'details': {'AAPL': 0, 'TSLA': 0}}
+2026-02-17 15:56:37 | INFO     | __main__                       | main                 | Processing: {'symbols_processed': 2, 'symbols_failed': 0, 'total_records': 760, 'details': {'AAPL': 376, 'TSLA': 384}}
+2026-02-17 15:56:37 | INFO     | __main__                       | main                 | ============================================================

@@ -1,0 +1,39 @@
+# ──────────────────────────────────────────────
+# Render Blueprint — Stock Data Pipeline
+# ──────────────────────────────────────────────
+# Deploy to Render (free tier):
+#   1. Push this repo to GitHub
+#   2. Go to https://dashboard.render.com
+#   3. New > Blueprint > connect your repo
+#   4. Set environment variables in Render dashboard
+
+services:
+  # FastAPI Web Service
+  - type: web
+    name: stock-pipeline-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ALPHA_VANTAGE_API_KEY
+        sync: false  # Set manually in Render dashboard
+      - key: STOCK_SYMBOLS
+        value: AAPL
+      - key: INTRADAY_INTERVAL
+        value: 5min
+
+  # Scheduled Pipeline Runner (Cron Job)
+  # Note: Render free tier cron jobs run at most once per day
+  - type: cron
+    name: stock-pipeline-cron
+    runtime: docker
+    plan: free
+    schedule: "*/30 * * * *"  # Every 30 minutes (adjusted for free tier)
+    dockerCommand: python run_pipeline.py
+    envVars:
+      - key: ALPHA_VANTAGE_API_KEY
+        sync: false
+      - key: STOCK_SYMBOLS
+        value: AAPL
+      - key: INTRADAY_INTERVAL
+        value: 5min
